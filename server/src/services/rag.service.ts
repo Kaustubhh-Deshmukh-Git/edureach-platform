@@ -99,10 +99,22 @@ export interface KnowledgeBaseInitResult {
   hash: string;
 }
 
+function resolveKnowledgeFilePath(customFilePath?: string): string {
+  if (customFilePath) {
+    return customFilePath;
+  }
+  const candidates = [
+    KNOWLEDGE_FILE_PATH,
+    path.resolve(process.cwd(), "knowledge-base/edureach-knowledge.txt"),
+    path.resolve(process.cwd(), "server/knowledge-base/edureach-knowledge.txt"),
+  ];
+  return candidates.find((candidate) => fs.existsSync(candidate)) ?? KNOWLEDGE_FILE_PATH;
+}
+
 export async function initializeKnowledgeBase(
   customFilePath?: string,
 ): Promise<KnowledgeBaseInitResult> {
-  const filePath = customFilePath ?? KNOWLEDGE_FILE_PATH;
+  const filePath = resolveKnowledgeFilePath(customFilePath);
 
   if (!fs.existsSync(filePath)) {
     throw new Error(`Knowledge base file not found at: ${filePath}`);
