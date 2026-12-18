@@ -14,10 +14,11 @@
     "backend": {
       "root": "server",
       "framework": "express",
+      "buildCommand": "npm run typecheck",
       "entrypoint": "src/app.ts",
       "functions": {
         "src/app.ts": {
-          "includeFiles": "knowledge-base/**"
+          "includeFiles": "{package.json,knowledge-base/**}"
         }
       }
     }
