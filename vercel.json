@@ -3,6 +3,7 @@
   "services": {
     "frontend": {
       "root": "client",
+      "framework": "vite",
       "rewrites": [
         {
           "source": "/(.*)",
@@ -12,6 +13,7 @@
     },
     "backend": {
       "root": "server",
+      "framework": "express",
       "entrypoint": "src/app.ts",
       "functions": {
         "src/app.ts": {
